@@ -71,7 +71,7 @@ Completed in this version:
 
 * Authenticates to Microsoft Graph with OAuth 2.0 using a registered Entra ID application.
 * `POST /employees` creates an employee, runs the provisioning orchestrator, and creates the user in Entra ID through Microsoft Graph.
-* A user principal name is generated and checked for duplicates in Entra before the user is created.
+* A user principal name is generated and checked for duplicates in the local database before the user is created.
 * An `Idempotency-Key` header prevents duplicate employees on retries.
 * Provisioning requests move through tracked state transitions, protected by optimistic locking.
 * Every provisioning request, state transition, and business-rule exception is recorded as an audit event in PostgreSQL.
@@ -155,6 +155,7 @@ The application reads its settings from environment variables, so no credentials
 | `GRAPH_TENANT_ID` | Entra ID tenant the app is registered in | `00000000-0000-0000-0000-000000000000` |
 | `GRAPH_CLIENT_ID` | Application (client) ID of the app registration | `00000000-0000-0000-0000-000000000000` |
 | `GRAPH_CLIENT_SECRET` | Client secret of the app registration | `your-client-secret` |
+| `GRAPH_USER_DOMAIN` | Verified domain used for new user principal names | `example.onmicrosoft.com` |
 
 The app registration needs an application permission that allows it to create users in the tenant, with admin consent granted. Never commit real values. The schema is created by Hibernate on first start.
 
@@ -178,8 +179,8 @@ Content-Type: application/json
 {
   "firstName": "Jane",
   "lastName": "Doe",
-  "department": "Engineering",
-  "jobTitle": "Software Engineer",
+  "department": "IT",
+  "jobTitle": "Help Desk",
   "salary": 85000
 }
 ```
