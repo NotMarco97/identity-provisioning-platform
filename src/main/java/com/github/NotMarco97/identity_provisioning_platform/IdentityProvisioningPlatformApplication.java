@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class EnterpriseIdentityProvisioningPlatformApplication {
+public class IdentityProvisioningPlatformApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EnterpriseIdentityProvisioningPlatformApplication.class, args);
+		SpringApplication.run(IdentityProvisioningPlatformApplication.class, args);
 
 	}
 
