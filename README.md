@@ -72,11 +72,11 @@ Completed in this version:
 * Authenticates to Microsoft Graph with OAuth 2.0 using a registered Entra ID application.
 * `POST /employees` creates an employee, runs the provisioning orchestrator, and creates the user in Entra ID through Microsoft Graph.
 * A user principal name is generated and checked for duplicates in the local database before the user is created.
-* An `Idempotency-Key` header prevents duplicate employees on retries.
+* Repeating a completed request with the same `Idempotency-Key` header does not create a duplicate employee.
 * Provisioning requests move through tracked state transitions, protected by optimistic locking.
-* Every provisioning request, state transition, and business-rule exception is recorded as an audit event in PostgreSQL.
+* Every provisioning request and state transition is recorded as an audit event in PostgreSQL.
 * The Entra object ID is stored on the employee and the provisioning request.
-* Unit tests cover the orchestrator, the Graph service, and the Graph user request service.
+* Unit tests cover the orchestrator and the Graph service.
 
 Group membership and license assignment (the provisioning workflow) and Azure deployment are on the roadmap below.
 
@@ -169,7 +169,7 @@ Start the application with the Maven wrapper:
 
 ### Example Request
 
-Creating an employee provisions the matching Entra ID user. The `Idempotency-Key` header is required, and sending the same key again does not create a duplicate.
+Creating an employee provisions the matching Entra ID user. The `Idempotency-Key` header is required, and repeating a completed request with the same key does not create a duplicate.
 
 ```http
 POST /employees
