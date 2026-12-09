@@ -50,13 +50,13 @@ class OrchestratorServiceImpTest {
         fakeEmployee.setSalary(40000.0);
         fakeEmployee.setStatus("test");
         fakeEmployee.setEmail("jdoe@company.com");
-        fakeEmployee.setUserPrincipalName("jdoe@mamarcoadamegmail.onmicrosoft.com");
+        fakeEmployee.setUserPrincipalName("jdoe@example.onmicrosoft.com");
         fakeEmployee.setCreatedAt("test");
         fakeEmployee.setUpdatedAt("test");
 
         GraphUser fakeCreatedUser = new GraphUser();
         fakeCreatedUser.setId("fake-entra-object-id-123");
-        fakeCreatedUser.setUserPrincipalName("jdoe@mamarcoadamegmail.onmicrosoft.com");
+        fakeCreatedUser.setUserPrincipalName("jdoe@example.onmicrosoft.com");
 
         ProvisioningPlan fakePlan = new ProvisioningPlan(groups, licenses);
 
@@ -84,7 +84,7 @@ class OrchestratorServiceImpTest {
         EmployeeResponse fakeEmployee = new EmployeeResponse();
         fakeEmployee.setEmployeeId("EMP-0001");
         fakeEmployee.setDepartment("IT");
-        fakeEmployee.setUserPrincipalName("jdoe@mamarcoadamegmail.onmicrosoft.com");
+        fakeEmployee.setUserPrincipalName("jdoe@example.onmicrosoft.com");
 
         GraphUser fakeCreatedUser = new GraphUser();
         fakeCreatedUser.setId("fake-entra-object-id-123");

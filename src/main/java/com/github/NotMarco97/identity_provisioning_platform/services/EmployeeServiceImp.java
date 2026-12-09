@@ -8,6 +8,7 @@ import com.github.NotMarco97.identity_provisioning_platform.entities.EmployeeSta
 import com.github.NotMarco97.identity_provisioning_platform.repositories.AuditEventRepository;
 import com.github.NotMarco97.identity_provisioning_platform.repositories.EmployeeRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -17,8 +18,11 @@ import java.util.List;
 public class EmployeeServiceImp implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
-    public EmployeeServiceImp(EmployeeRepository employeeRepository) {
+    private final String userDomain;
+    public EmployeeServiceImp(EmployeeRepository employeeRepository,
+                              @Value("${graph.user-domain}") String userDomain) {
         this.employeeRepository = employeeRepository;
+        this.userDomain = userDomain;
     }
 
     @Transactional
@@ -43,12 +47,12 @@ public class EmployeeServiceImp implements EmployeeService {
             email = emailNameSection + counter +  "@company.com";
         }
 
-        String upd = emailNameSection + "@mamarcoadamegmail.onmicrosoft.com";
+        String upd = emailNameSection + "@" + userDomain;
 
         int counter2 = 0;
         while(employeeRepository.existsByUserPrincipalName(upd)){
             counter2++;
-            upd = emailNameSection + counter2 + "@mamarcoadamegmail.onmicrosoft.com";
+            upd = emailNameSection + counter2 + "@" + userDomain;
         }
 
         newEmployee.setEmail(email);

@@ -10,9 +10,9 @@ import static org.mockito.Mockito.*;
 
 import com.github.NotMarco97.identity_provisioning_platform.entities.EmployeeStatus;
 import com.github.NotMarco97.identity_provisioning_platform.repositories.EmployeeRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -28,8 +28,12 @@ class EmployeeServiceImpTest {
     @Mock
     private EmployeeRepository employeeRepository;
 
-    @InjectMocks
     private EmployeeServiceImp employeeServiceImp;
+
+    @BeforeEach
+    void setUp() {
+        employeeServiceImp = new EmployeeServiceImp(employeeRepository, "example.onmicrosoft.com");
+    }
 
     @Test
     void createEmployeeShouldGenerateProperEmployeeId() {
@@ -87,8 +91,8 @@ class EmployeeServiceImpTest {
         request.setJobTitle("Help Desk");
         request.setSalary(40000);
 
-        when(employeeRepository.existsByUserPrincipalName("jdoe@mamarcoadamegmail.onmicrosoft.com")).thenReturn(true);
-        when(employeeRepository.existsByUserPrincipalName("jdoe1@mamarcoadamegmail.onmicrosoft.com")).thenReturn(false);
+        when(employeeRepository.existsByUserPrincipalName("jdoe@example.onmicrosoft.com")).thenReturn(true);
+        when(employeeRepository.existsByUserPrincipalName("jdoe1@example.onmicrosoft.com")).thenReturn(false);
 
         doAnswer(invocation-> {Employee employeeARG = invocation.getArgument(0);
             employeeARG.setId(1L);
@@ -98,7 +102,7 @@ class EmployeeServiceImpTest {
 
         EmployeeResponse response = employeeServiceImp.createEmployee(request);
 
-        assertEquals("jdoe1@mamarcoadamegmail.onmicrosoft.com", response.getUserPrincipalName());
+        assertEquals("jdoe1@example.onmicrosoft.com", response.getUserPrincipalName());
 
     }
 
@@ -114,7 +118,7 @@ class EmployeeServiceImpTest {
         fakeEmployee.setSalary(40000.0);
         fakeEmployee.setStatus(EmployeeStatus.ACTIVE);
         fakeEmployee.setEmail("jdoe@company.com");
-        fakeEmployee.setUserPrincipalName("jdoe@mamarcoadamegmail.onmicrosoft.com");
+        fakeEmployee.setUserPrincipalName("jdoe@example.onmicrosoft.com");
         fakeEmployee.setCreatedAt(LocalDateTime.now());
         fakeEmployee.setUpdatedAt(LocalDateTime.now());
 
