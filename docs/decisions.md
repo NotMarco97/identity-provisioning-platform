@@ -13,16 +13,17 @@ The design principles that guided this project were how, why, and trade-offs. Th
 EmployeeService does not communicate with Graph. All Graph payload construction lives in GraphUserRequestService.
 
 ### Why
-Enforces decoupling by separating business logic between each system interaction. Separates responsibility to prevent the Caller/HR from waiting for the full provisioning cycle for a response.
+Enforces decoupling by separating business logic between each system interaction.
 
 ### Trade-offs
 ### Pros
 * Decoupling allows easier updates
-* HR/Caller does not wait on the completed lifecycle for a response
 * Even if Graph fails during provisioning, HR/Caller receives an employee response
 
 ### Cons
 * Adds complexity because EmployeeService does not communicate with Graph directly
+* Provisioning is synchronous, so HR/Caller waits on the lifecycle for a response
+* The employee response does not show that provisioning failed
 
 
 ---
